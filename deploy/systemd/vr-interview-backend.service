@@ -1,0 +1,16 @@
+[Unit]
+Description=VR Interview Backend
+After=network.target mongod.service ollama.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/vr-interview/backend
+ExecStart=/usr/bin/node --max-old-space-size=4096 server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/vr-interview/backend/.env
+
+[Install]
+WantedBy=multi-user.target

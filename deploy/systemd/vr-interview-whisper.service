@@ -1,0 +1,14 @@
+[Unit]
+Description=Whisper STT Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/whisper.cpp
+ExecStart=/opt/whisper.cpp/server -m models/ggml-medium.bin --host 0.0.0.0 --port 8080 --threads 4
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+{
+  "websocketUrl": "ws://localhost:3001",
+  "apiBaseUrl": "http://localhost:3001",
+  "audio": {
+    "sampleRate": 16000,
+    "chunkIntervalMs": 30
+  }
+}

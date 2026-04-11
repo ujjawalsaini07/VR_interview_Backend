@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "com.unity.xr.management": "4.4.0",
+    "com.unity.xr.openxr": "1.11.0",
+    "com.unity.inputsystem": "1.10.0",
+    "com.unity.textmeshpro": "3.0.8"
+  }
+}

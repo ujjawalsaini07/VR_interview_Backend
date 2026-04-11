@@ -242,7 +242,7 @@ Traditional interview preparation tools are either text-based (not immersive), c
   "dependencies": {
     "socket.io": "^4.7.0",
     "express": "^4.18.0",
-    "@ricky0123/vad-node": "^0.0.19",
+    "@ricky0123/vad-node": "^0.0.3",
     "onnxruntime-node": "^1.17.0",
     "mongoose": "^8.0.0",
     "ioredis": "^5.3.0",
