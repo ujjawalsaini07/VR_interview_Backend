@@ -44,16 +44,12 @@ class TTSService {
   }
 
   async _synthesizeCoqui(text) {
-    const response = await fetch(`${process.env.COQUI_SERVER_URL}/api/tts`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text,
-        speaker_id: 'p273',
-        language_id: 'en',
-        speed: 1.0,
-      }),
-    });
+    const baseUrl = process.env.COQUI_SERVER_URL || 'http://localhost:5002';
+    const url = new URL('/api/tts', baseUrl);
+    url.searchParams.set('text', text);
+    url.searchParams.set('speaker_id', process.env.COQUI_SPEAKER_ID || 'p273');
+
+    const response = await fetch(url.toString(), { method: 'GET' });
 
     if (!response.ok) {
       throw new Error(`Coqui TTS error: ${response.status}`);

@@ -30,7 +30,7 @@ router.delete('/:id', async (req, res, next) => {
   }
 });
 
-router.use((error, _req, res) => {
+router.use((error, _req, res, _next) => {
   res.status(500).json({ message: error.message });
 });
 

@@ -24,6 +24,7 @@ backend/reports/
 !backend/reports/drawings/.gitkeep
 backend/uploads/
 !backend/uploads/.gitkeep
+data/
 
 # OS/editor
 .DS_Store

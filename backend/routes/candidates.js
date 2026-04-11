@@ -7,6 +7,15 @@ const { parseResume } = require('../services/resumeParser');
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
 
+router.get('/', async (_req, res, next) => {
+  try {
+    const candidates = await Candidate.find().sort({ createdAt: -1 });
+    res.json(candidates);
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.post('/', async (req, res, next) => {
   try {
     const candidate = await Candidate.create(req.body);
@@ -49,7 +58,7 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-router.use((error, _req, res) => {
+router.use((error, _req, res, _next) => {
   res.status(500).json({ message: error.message });
 });
 
